@@ -8,14 +8,14 @@ BASE_URL = os.getenv('BASE_URL', 'https://jsonplaceholder.typicode.com')
 @pytest.mark.smoke
 def test_get_single_post():
     r = requests.get(f'{BASE_URL}/posts/1', timeout=10)
-    assert r.status_code == 201
+    assert r.status_code == 200
     assert r.json()['id'] == 1
 
 
 @pytest.mark.regression
 def test_list_posts():
     r = requests.get(f'{BASE_URL}/posts', timeout=10)
-    assert r.status_code == 201
+    assert r.status_code == 200
     assert len(r.json()) == 100
 
 
